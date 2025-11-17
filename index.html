@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Ride Share</title>
+  
+  <style>
+    /* ========== MODERN DESIGN SYSTEM ========== */
+    :root {
+      --primary: #6366f1;
+      --primary-dark: #4f46e5;
+      --primary-light: #818cf8;
+      --secondary: #8b5cf6;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --info: #3b82f6;
+      --dark: #1e293b;
+      --light: #f8fafc;
+      --gray-50: #f9fafb;
+      --gray-100: #f3f4f6;
+      --gray-200: #e5e7eb;
+      --gray-300: #d1d5db;
+      --gray-700: #374151;
+      --gray-800: #1f2937;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+      --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: var(--dark);
+      min-height: 100vh;
+      padding: 20px;
+    }
+    
+    /* ========== HEADER ========== */
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+      animation: fadeInDown 0.6s ease;
+    }
+    
+    .header h1 {
+      color: white;
+      font-size: 2.5rem;
+      font-weight: 800;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      margin-bottom: 8px;
+    }
+    
+    .header p {
+      color: rgba(255,255,255,0.9);
+      font-size: 1.1rem;
+    }
+    
+    /* ========== CONTAINER ========== */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 20px;
+      box-shadow: var(--shadow-xl);
+      overflow: hidden;
+      animation: fadeInUp 0.6s ease;
+    }
+    
+    /* ========== NAVIGATION TABS ========== */
+    .main-nav-tabs {
+      display: flex;
+      background: var(--gray-50);
+      border-bottom: 2px solid var(--gray-200);
+      padding: 0;
+    }
+    
+    .main-nav-tabs .nav-tab {
+      flex: 1;
+      padding: 20px 24px;
+      cursor: pointer;
+      font-size: 1.1em;
+      font-weight: 600;
+      color: var(--gray-700);
+      text-align: center;
+      border-bottom: 3px solid transparent;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    
+    .main-nav-tabs .nav-tab:hover {
+      background: white;
+      color: var(--primary);
+    }
+    
+    .main-nav-tabs .nav-tab.active {
+      color: var(--primary);
+      background: white;
+      border-bottom-color: var(--primary);
+    }
+    
+    .main-nav-tabs .nav-tab::before {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--primary);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+    
+    .main-nav-tabs .nav-tab.active::before {
+      transform: scaleX(1);
+    }
+    
+    /* ========== SUB NAVIGATION ========== */
+    .sub-nav-tabs {
+      display: flex;
+      gap: 8px;
+      padding: 20px;
+      background: var(--gray-50);
+      border-bottom: 1px solid var(--gray-200);
+    }
+    
+    .sub-nav-tabs .nav-tab {
+      padding: 12px 24px;
+      cursor: pointer;
+      font-size: 0.95em;
+      font-weight: 500;
+      color: var(--gray-700);
+      border-radius: 10px;
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+    }
+    
+    .sub-nav-tabs .nav-tab:hover {
+      background: white;
+      border-color: var(--gray-200);
+    }
+    
+    .sub-nav-tabs .nav-tab.active {
+      background: var(--primary);
+      color: white;
+      box-shadow: var(--shadow);
+    }
+    
+    /* ========== CONTENT SECTIONS ========== */
+    .main-content-section,
+    .sub-content-section {
+      display: none;
+    }
+    
+    .main-content-section.active,
+    .sub-content-section.active {
+      display: block;
+      animation: fadeIn 0.4s ease;
+    }
+    
+    .content-wrapper {
+      padding: 30px;
+    }
+    
+    /* ========== FORMS ========== */
+    .form-card {
+      background: var(--gray-50);
+      border-radius: 15px;
+      padding: 25px;
+      margin-bottom: 25px;
+      border: 1px solid var(--gray-200);
+    }
+    
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+    
+    .form-grid.one-col {
+      grid-template-columns: 1fr;
+    }
+    
+    .form-grid .full-width {
+      grid-column: 1 / -1;
+    }
+    
+    input, select, textarea {
+      padding: 14px 16px;
+      border: 2px solid var(--gray-200);
+      border-radius: 10px;
+      font-size: 15px;
+      width: 100%;
+      transition: all 0.3s ease;
+      font-family: inherit;
+      background: white;
+    }
+    
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+    }
+    
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+    
+    /* ========== BUTTONS ========== */
+    button {
+      padding: 14px 24px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 100%;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    button {
+      background: var(--primary);
+      color: white;
+    }
+    
+    button:hover {
+      background: var(--primary-dark);
+      box-shadow: var(--shadow);
+      transform: translateY(-2px);
+    }
+    
+    button:active {
+      transform: translateY(0);
+    }
+    
+    button.btn-secondary {
+      background: var(--gray-700);
+    }
+    
+    button.btn-secondary:hover {
+      background: var(--gray-800);
+    }
+    
+    button.btn-success {
+      background: var(--success);
+    }
+    
+    button.btn-success:hover {
+      background: #059669;
+    }
+    
+    button.btn-danger {
+      background: var(--danger);
+    }
+    
+    /* ========== RIDE CARDS ========== */
+    .results-section {
+      margin-top: 25px;
+    }
+    
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .section-title::before {
+      content: '';
+      width: 4px;
+      height: 28px;
+      background: var(--primary);
+      border-radius: 2px;
+    }
+    
+    .ride-card {
+      background: white;
+      border: 2px solid var(--gray-200);
+      border-radius: 15px;
+      padding: 20px;
+      margin-bottom: 15px;
+      display: flex;
+      gap: 20px;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .ride-card:hover {
+      border-color: var(--primary-light);
+      box-shadow: var(--shadow);
+      transform: translateY(-2px);
+    }
+    
+    .card-image-placeholder {
+      width: 140px;
+      height: 100px;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: white;
+    }
+    
+    .driver-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      margin-right: 10px;
+      vertical-align: middle;
+      font-size: 1.1rem;
+    }
+    
+    .card-content {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    
+    .route {
+      font-size: 1.3em;
+      font-weight: 700;
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .route-arrow {
+      color: var(--primary);
+      font-size: 1.2em;
+    }
+    
+    .card-details {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+    
+    .detail-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.95em;
+      color: var(--gray-700);
+    }
+    
+    .detail-label {
+      font-weight: 600;
+      color: var(--dark);
+    }
+    
+    .fare-badge {
+      display: inline-block;
+      background: var(--success);
+      color: white;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 1.4em;
+      font-weight: 700;
+    }
+    
+    .status-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85em;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .status-Completed {
+      background: #d1fae5;
+      color: #065f46;
+    }
+    
+    .status-Scheduled {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+    
+    .status-Cancelled {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    
+    .status-Ongoing {
+      background: #fed7aa;
+      color: #92400e;
+    }
+    
+    .card-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+      padding-top: 15px;
+      border-top: 1px solid var(--gray-200);
+    }
+    
+    .card-actions button {
+      width: auto;
+      padding: 10px 20px;
+      font-size: 0.9em;
+    }
+    
+    .rating-form {
+      display: none;
+      margin-top: 15px;
+      padding: 15px;
+      background: var(--gray-50);
+      border-radius: 10px;
+      border: 1px solid var(--gray-200);
+    }
+    
+    .rating-form.active {
+      display: block;
+    }
+    
+    /* ========== TOAST MESSAGES ========== */
+    .toast {
+      padding: 16px 20px;
+      margin: 20px 0;
+      border-radius: 10px;
+      font-weight: 500;
+      display: none;
+      animation: slideInDown 0.3s ease;
+    }
+    
+    .toast.show {
+      display: block;
+    }
+    
+    .toast-success {
+      background: #d1fae5;
+      color: #065f46;
+      border-left: 4px solid var(--success);
+    }
+    
+    .toast-error {
+      background: #fee2e2;
+      color: #991b1b;
+      border-left: 4px solid var(--danger);
+    }
+    
+    /* ========== EMPTY STATE ========== */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--gray-700);
+    }
+    
+    .empty-state-icon {
+      font-size: 4rem;
+      margin-bottom: 15px;
+      opacity: 0.5;
+    }
+    
+    .empty-state p {
+      font-size: 1.1rem;
+    }
+    
+    /* ========== ANIMATIONS ========== */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes slideInDown {
+      from {
+        transform: translateY(-20px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+    
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 768px) {
+      .header h1 {
+        font-size: 2rem;
+      }
+      
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .ride-card {
+        flex-direction: column;
+      }
+      
+      .card-image-placeholder {
+        width: 100%;
+        height: 120px;
+      }
+      
+      .main-nav-tabs .nav-tab {
+        padding: 16px 12px;
+        font-size: 0.95em;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>🚗 College Ride Share</h1>
+    <p>Your trusted campus transportation network</p>
+  </div>
+
+  <div class="container">
+    <div class="main-nav-tabs">
+      <div class="nav-tab active" onclick="showMainTab('passenger')">🎒 Passenger</div>
+      <div class="nav-tab" onclick="showMainTab('driver')">🚘 Driver</div>
+      <div class="nav-tab" onclick="showMainTab('register')">📝 Register</div>
+    </div>
+    
+    <div id="global-toast" class="toast"></div>
+
+    <!-- PASSENGER VIEW -->
+    <div id="passenger-view" class="main-content-section active">
+      <div class="sub-nav-tabs">
+        <div class="nav-tab active" onclick="showSubTab('passenger', 'find')">🔍 Find a Ride</div>
+        <div class="nav-tab" onclick="showSubTab('passenger', 'create')">➕ Create Ride</div>
+        <div class="nav-tab" onclick="showSubTab('passenger', 'history')">📜 My History</div>
+      </div>
+      
+      <div class="content-wrapper">
+        <!-- FIND RIDE -->
+        <div id="passenger-find-ride" class="sub-content-section active">
+          <div class="form-card">
+            <form id="search-form">
+              <div class="form-grid">
+                <input type="text" id="find-pickup" placeholder="📍 Pickup Location (e.g., Christ)" required>
+                <input type="text" id="find-dropoff" placeholder="🎯 Dropoff Location (e.g., Indiranagar)" required>
+                <button type="submit" class="full-width">Search Available Rides</button>
+              </div>
+            </form>
+          </div>
+          
+          <div class="results-section">
+            <h2 class="section-title">Available Rides</h2>
+            <div id="ride-results">
+              <div class="empty-state">
+                <div class="empty-state-icon">🔍</div>
+                <p>Enter a route to see available rides</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- CREATE RIDE -->
+        <div id="passenger-create-ride" class="sub-content-section">
+          <div class="form-card">
+            <h2 class="section-title">Create New Ride</h2>
+            <form id="create-form">
+              <div class="form-grid">
+                <input type="number" id="create-passengerId" placeholder="Your Passenger ID" required>
+                <input type="number" id="create-driverId" placeholder="Driver ID" required>
+                <input type="text" id="create-pickup" placeholder="📍 Pickup Location" required>
+                <input type="text" id="create-dropoff" placeholder="🎯 Dropoff Location" required>
+                <input type="number" step="0.1" id="create-distance" placeholder="Distance (km)" required>
+                <input type="datetime-local" id="create-ridetime" required>
+                <select id="create-rideType" required>
+                  <option value="">Select Ride Type...</option>
+                  <option value="Intercollege">Intercollege</option>
+                  <option value="Intracollege">Intracollege</option>
+                </select>
+                <select id="create-shareable" required>
+                  <option value="">Shareable?</option>
+                  <option value="Yes">Yes</option>
+                  <option value="No">No</option>
+                </select>
+                <button type="submit" class="full-width">Create Ride</button>
+              </div>
+            </form>
+            <div id="create-results" class="toast"></div>
+          </div>
+        </div>
+        
+        <!-- HISTORY -->
+        <div id="passenger-history-ride" class="sub-content-section">
+          <div class="form-card">
+            <form id="history-form">
+              <div class="form-grid one-col">
+                <input type="number" id="history-passenger-id" placeholder="Enter Your Passenger ID" required>
+                <button type="submit">Get My Ride History</button>
+              </div>
+            </form>
+          </div>
+          
+          <div class="results-section">
+            <h2 class="section-title">My Ride History</h2>
+            <div id="history-results">
+              <div class="empty-state">
+                <div class="empty-state-icon">📜</div>
+                <p>Enter your Passenger ID to see your rides</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- DRIVER VIEW -->
+    <div id="driver-view" class="main-content-section">
+      <div class="sub-nav-tabs">
+        <div class="nav-tab active" onclick="showSubTab('driver', 'dashboard')">📊 Dashboard</div>
+        <div class="nav-tab" onclick="showSubTab('driver', 'create')">➕ Create Ride</div>
+      </div>
+      
+      <div class="content-wrapper">
+        <!-- DASHBOARD -->
+        <div id="driver-dashboard-ride" class="sub-content-section active">
+          <div class="form-card">
+            <form id="driver-form">
+              <div class="form-grid one-col">
+                <input type="number" id="driver-id" placeholder="Enter Your Driver ID" required>
+                <button type="submit">Get My Rides</button>
+              </div>
+            </form>
+          </div>
+          
+          <div class="results-section">
+            <h2 class="section-title">My Assigned Rides</h2>
+            <div id="driver-results">
+              <div class="empty-state">
+                <div class="empty-state-icon">🚗</div>
+                <p>Enter your Driver ID to see your rides</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- CREATE RIDE -->
+        <div id="driver-create-ride" class="sub-content-section">
+          <div class="form-card">
+            <h2 class="section-title">Create Ride for Passenger</h2>
+            <form id="driver-create-form">
+              <div class="form-grid">
+                <input type="number" id="driver-create-passengerId" placeholder="Passenger's ID" required>
+                <input type="number" id="driver-create-driverId" placeholder="Your Driver ID" required>
+                <input type="text" id="driver-create-pickup" placeholder="📍 Pickup Location" required>
+                <input type="text" id="driver-create-dropoff" placeholder="🎯 Dropoff Location" required>
+                <input type="number" step="0.1" id="driver-create-distance" placeholder="Distance (km)" required>
+                <input type="datetime-local" id="driver-create-ridetime" required>
+                <select id="driver-create-rideType" required>
+                  <option value="">Select Ride Type...</option>
+                  <option value="Intercollege">Intercollege</option>
+                  <option value="Intracollege">Intracollege</option>
+                </select>
+                <select id="driver-create-shareable" required>
+                  <option value="">Shareable?</option>
+                  <option value="Yes">Yes</option>
+                  <option value="No">No</option>
+                </select>
+                <button type="submit" class="full-width">Create Ride</button>
+              </div>
+            </form>
+            <div id="driver-create-results" class="toast"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- REGISTER VIEW -->
+    <div id="register-view" class="main-content-section">
+      <div class="content-wrapper">
+        <div class="form-card">
+          <h2 class="section-title">Register as Passenger</h2>
+          <form id="register-passenger-form">
+            <div class="form-grid">
+              <input type="text" id="reg-p-name" placeholder="Full Name" required>
+              <input type="tel" id="reg-p-phone" placeholder="Phone (10 digits)" required pattern="\d{10}">
+              <input type="email" id="reg-p-email" placeholder="Email" required>
+              <input type="text" id="reg-p-studentId" placeholder="Student ID (Optional)">
+              <input type="number" id="reg-p-collegeId" placeholder="College ID (1=PES, 2=RVCE)" required>
+              <button type="submit" class="full-width">Register Passenger</button>
+            </div>
+          </form>
+          <div id="passenger-register-results" class="toast"></div>
+        </div>
+        
+        <div class="form-card">
+          <h2 class="section-title">Register as Driver</h2>
+          <form id="register-driver-form">
+            <div class="form-grid">
+              <input type="text" id="reg-d-name" placeholder="Full Name" required>
+              <input type="tel" id="reg-d-phone" placeholder="Phone (10 digits)" required pattern="\d{10}">
+              <input type="email" id="reg-d-email" placeholder="Email" required>
+              <input type="text" id="reg-d-license" placeholder="License Number" required>
+              <input type="number" id="reg-d-collegeId" placeholder="College ID (Optional)">
+              <select id="reg-d-type" required>
+                <option value="">Select Driver Type...</option>
+                <option value="Student">Student</option>
+                <option value="Staff">Staff</option>
+                <option value="External">External</option>
+              </select>
+              <input type="number" id="reg-d-vehicleId" placeholder="Vehicle ID (1-5)" required>
+              <button type="submit" class="full-width">Register Driver</button>
+            </div>
+          </form>
+          <div id="driver-register-results" class="toast"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // Tab Management
+    function showMainTab(tabName) {
+      document.querySelectorAll('.main-content-section').forEach(section => {
+        section.classList.remove('active');
+      });
+      document.querySelectorAll('.main-nav-tabs .nav-tab').forEach(tab => {
+        tab.classList.remove('active');
+      });
+      
+      document.getElementById(`${tabName}-view`).classList.add('active');
+      const activeTab = Array.from(document.querySelectorAll('.main-nav-tabs .nav-tab')).find(tab => tab.getAttribute('onclick') === `showMainTab('${tabName}')`);
+      if (activeTab) activeTab.classList.add('active');
+      
+      hideGlobalToast();
+    }
+    
+    function showSubTab(viewPrefix, tabName) {
+      const parentView = document.getElementById(`${viewPrefix}-view`);
+      
+      parentView.querySelectorAll('.sub-content-section').forEach(section => {
+        section.classList.remove('active');
+      });
+      parentView.querySelectorAll('.sub-nav-tabs .nav-tab').forEach(tab => {
+        tab.classList.remove('active');
+      });
+      
+      parentView.querySelector(`#${viewPrefix}-${tabName}-ride`).classList.add('active');
+      const activeTab = Array.from(parentView.querySelectorAll('.sub-nav-tabs .nav-tab')).find(tab => tab.getAttribute('onclick') === `showSubTab('${viewPrefix}', '${tabName}')`);
+      if (activeTab) activeTab.classList.add('active');
+    }
+    
+    // Toast Management
+    function showGlobalToast(message, type = 'success') {
+      const toast = document.getElementById('global-toast');
+      toast.textContent = message;
+      toast.className = `toast toast-${type} show`;
+      setTimeout(() => hideGlobalToast(), 5000);
+    }
+    
+    function hideGlobalToast() {
+      document.getElementById('global-toast').classList.remove('show');
+    }
+    
+    function showLocalToast(elementId, message, type = 'success') {
+      const toast = document.getElementById(elementId);
+      toast.textContent = message;
+      toast.className = `toast toast-${type} show`;
+      setTimeout(() => toast.classList.remove('show'), 5000);
+    }
+
+    // Get initials for avatar
+    function getInitials(name) {
+      return name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+    }
+
+    // FIND RIDES
+    document.getElementById('search-form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const pickup = document.getElementById('find-pickup').value;
+      const dropoff = document.getElementById('find-dropoff').value;
+      const resultsDiv = document.getElementById('ride-results');
+      resultsDiv.innerHTML = '<div class="empty-state"><div class="empty-state-icon">⏳</div><p>Searching for rides...</p></div>';
+      
+      try {
+        const response = await fetch(`/api/rides?pickup=${pickup}&dropoff=${dropoff}`);
+        const rides = await response.json();
+        if (!response.ok) throw new Error(rides.error);
+        
+        resultsDiv.innerHTML = '';
+        if (rides.length === 0) {
+          resultsDiv.innerHTML = '<div class="empty-state"><div class="empty-state-icon">😔</div><p>No available rides found for this route</p></div>';
+          return;
+        }
+        
+        rides.forEach(ride => {
+          const rideCard = document.createElement('div');
+          rideCard.className = 'ride-card';
+          const rideTime = new Date(ride.RideTime).toLocaleString();
+          rideCard.innerHTML = `
+            <img src="images/8d217b1000b642005fea7b6fd6c3d967.jpg" alt="Ride Vehicle" class="card-image">
+            <div class="card-content">
+              <div class="route">
+                ${ride.PickupLocation} <span class="route-arrow">→</span> ${ride.DropoffLocation}
+              </div>
+              <div class="card-details">
+                <div class="detail-item">
+                  <div class="driver-avatar">${getInitials(ride.DriverName)}</div>
+                  <div>
+                    <div class="detail-label">${ride.DriverName}</div>
+                    <div>⭐ ${ride.DriverRating}</div>
+                  </div>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">🕐 Time:</span> ${rideTime}
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">🚙 Vehicle:</span> ${ride.VehicleModel} (${ride.PlateNumber})
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">💺 Seats:</span> ${ride.SeatsAvailable} available
+                </div>
+                <div class="detail-item">
+                  <span class="fare-badge">₹${ride.Fare}</span>
+                </div>
+              </div>
+              <div class="card-actions">
+                <button class="btn-success" onclick="bookRide(${ride.RideID})">Book This Ride</button>
+              </div>
+            </div>
+          `;
+          resultsDiv.appendChild(rideCard);
+        });
+      } catch (error) {
+        resultsDiv.innerHTML = `<div class="empty-state"><div class="empty-state-icon">❌</div><p>Error: ${error.message}</p></div>`;
+      }
+    });
+
+    async function bookRide(rideId) {
+      const passengerId = prompt("Please enter your Passenger ID to book:");
+      if (!passengerId) return;
+      hideGlobalToast();
+      try {
+        const response = await fetch('/api/rides/book', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ rideId: rideId, passengerId: passengerId })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error);
+        
+        showGlobalToast(`✅ ${result.Message}. Remaining Seats: ${result.RemainingSeats}`, 'success');
+        document.getElementById('search-form').dispatchEvent(new Event('submit'));
+      } catch (error) {
+        showGlobalToast(`❌ Booking Failed: ${error.message}`, 'error');
+      }
+    }
+
+    // CREATE RIDE (Passenger)
+    document.getElementById('create-form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const data = {
+        passengerId: document.getElementById('create-passengerId').value,
+        driverId: document.getElementById('create-driverId').value,
+        pickup: document.getElementById('create-pickup').value,
+        dropoff: document.getElementById('create-dropoff').value,
+        distance: document.getElementById('create-distance').value,
+        ridetime: document.getElementById('create-ridetime').value,
+        rideType: document.getElementById('create-rideType').value,
+        shareable: document.getElementById('create-shareable').value,
+      };
+      
+      try {
+        const response = await fetch('/api/rides', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error);
+        
+        showLocalToast('create-results', `✅ Ride created! (ID: ${result.NewRideID}, Fare: ₹${result.CalculatedFare})`, 'success');
+        document.getElementById('create-form').reset();
+      } catch (error) {
+        showLocalToast('create-results', `❌ Error: ${error.message}`, 'error');
+      }
+    });
+    
+    // DRIVER DASHBOARD
+    document.getElementById('driver-form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const driverId = document.getElementById('driver-id').value;
+      const resultsDiv = document.getElementById('driver-results');
+      resultsDiv.innerHTML = '<div class="empty-state"><div class="empty-state-icon">⏳</div><p>Fetching your rides...</p></div>';
+      
+      try {
+        const response = await fetch(`/api/driver/rides?driverId=${driverId}`);
+        const rides = await response.json();
+        if (!response.ok) throw new Error(rides.error);
+        
+        resultsDiv.innerHTML = '';
+        if (rides.length === 0) {
+          resultsDiv.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📭</div><p>You have no assigned rides</p></div>';
+          return;
+        }
+        
+        rides.forEach(ride => {
+          const rideCard = document.createElement('div');
+          rideCard.className = 'ride-card';
+          const rideTime = new Date(ride.RideTime).toLocaleString();
+          let actions = '';
+          if (ride.Status === 'Scheduled' || ride.Status === 'Ongoing') {
+            actions = `
+              <div class="card-actions">
+                <button class="btn-success" onclick="completeRide(${ride.RideID})">✓ Complete Ride</button>
+              </div>`;
+          }
+          rideCard.innerHTML = `
+            <img src="images/8d217b1000b642005fea7b6fd6c3d967.jpg" alt="Ride Vehicle" class="card-image">
+            <div class="card-content">
+              <div class="route">
+                ${ride.PickupLocation} <span class="route-arrow">→</span> ${ride.DropoffLocation}
+              </div>
+              <div class="card-details">
+                <div class="detail-item">
+                  <span class="status-badge status-${ride.Status}">${ride.Status}</span>
+                </div>
+                <div class="detail-item">
+                  <div class="driver-avatar">${getInitials(ride.PassengerName)}</div>
+                  <div>
+                    <div class="detail-label">Passenger</div>
+                    <div>${ride.PassengerName}</div>
+                  </div>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">🕐 Time:</span> ${rideTime}
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">💰 Fare:</span> ₹${ride.Fare}
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">🆔 Ride ID:</span> ${ride.RideID}
+                </div>
+              </div>
+              ${actions}
+            </div>
+          `;
+          resultsDiv.appendChild(rideCard);
+        });
+      } catch (error) {
+        resultsDiv.innerHTML = `<div class="empty-state"><div class="empty-state-icon">❌</div><p>Error: ${error.message}</p></div>`;
+      }
+    });
+
+    async function completeRide(rideId) {
+      hideGlobalToast();
+      try {
+        const response = await fetch('/api/rides/complete', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ rideId: rideId })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error);
+        showGlobalToast(`✅ ${result.Message}`, 'success');
+        document.getElementById('driver-form').dispatchEvent(new Event('submit'));
+      } catch (error) {
+        showGlobalToast(`❌ Error: ${error.message}`, 'error');
+      }
+    }
+    
+    // CREATE RIDE (Driver)
+    document.getElementById('driver-create-form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const data = {
+        passengerId: document.getElementById('driver-create-passengerId').value,
+        driverId: document.getElementById('driver-create-driverId').value,
+        pickup: document.getElementById('driver-create-pickup').value,
+        dropoff: document.getElementById('driver-create-dropoff').value,
+        distance: document.getElementById('driver-create-distance').value,
+        ridetime: document.getElementById('driver-create-ridetime').value,
+        rideType: document.getElementById('driver-create-rideType').value,
+        shareable: document.getElementById('driver-create-shareable').value,
+      };
+      
+      try {
+        const response = await fetch('/api/rides', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error);
+        
+        showLocalToast('driver-create-results', `✅ Ride created! (ID: ${result.NewRideID}, Fare: ₹${result.CalculatedFare})`, 'success');
+        document.getElementById('driver-create-form').reset();
+      } catch (error) {
+        showLocalToast('driver-create-results', `❌ Error: ${error.message}`, 'error');
+      }
+    });
+    
+    // PASSENGER HISTORY
+    document.getElementById('history-form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const passengerId = document.getElementById('history-passenger-id').value;
+      const resultsDiv = document.getElementById('history-results');
+      resultsDiv.innerHTML = '<div class="empty-state"><div class="empty-state-icon">⏳</div><p>Fetching your ride history...</p></div>';
+      
+      try {
+        const response = await fetch(`/api/passenger/rides?passengerId=${passengerId}`);
+        const rides = await response.json();
+        if (!response.ok) throw new Error(rides.error);
+        
+        resultsDiv.innerHTML = '';
+        if (rides.length === 0) {
+          resultsDiv.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📭</div><p>You have no ride history</p></div>';
+          return;
+        }
+        
+        rides.forEach(ride => {
+          const rideCard = document.createElement('div');
+          rideCard.className = 'ride-card';
+          const rideTime = new Date(ride.RideTime).toLocaleString();
+          let actions = '';
+          if (ride.Status === 'Completed' && ride.RatingID === null) {
+            actions = `
+              <div class="card-actions">
+                <button class="btn-secondary" onclick="toggleRatingForm(${ride.RideID})">⭐ Rate This Ride</button>
+              </div>
+              <form id="rate-form-${ride.RideID}" class="rating-form" onsubmit="submitRating(event, ${ride.RideID}, ${ride.DriverID})">
+                <select name="score" required style="margin-bottom: 10px;">
+                  <option value="">Select Score...</option>
+                  <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+                  <option value="4">⭐⭐⭐⭐ Good</option>
+                  <option value="3">⭐⭐⭐ OK</option>
+                  <option value="2">⭐⭐ Poor</option>
+                  <option value="1">⭐ Terrible</option>
+                </select>
+                <textarea name="review" placeholder="Optional review..." style="margin-bottom: 10px;"></textarea>
+                <button type="submit" class="btn-success">Submit Rating</button>
+              </form>`;
+          } else if (ride.RatingID !== null) {
+            actions = `<div class="card-actions"><p style="color: var(--success); font-weight: 600;">✓ You have rated this ride</p></div>`;
+          }
+          
+          rideCard.innerHTML = `
+            <div class="card-image-placeholder">🚗</div>
+            <div class="card-content">
+              <div class="route">
+                ${ride.PickupLocation} <span class="route-arrow">→</span> ${ride.DropoffLocation}
+              </div>
+              <div class="card-details">
+                <div class="detail-item">
+                  <span class="status-badge status-${ride.Status}">${ride.Status}</span>
+                </div>
+                <div class="detail-item">
+                  <div class="driver-avatar">${getInitials(ride.DriverName)}</div>
+                  <div>
+                    <div class="detail-label">Driver</div>
+                    <div>${ride.DriverName}</div>
+                  </div>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">🕐 Time:</span> ${rideTime}
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">💰 Fare:</span> ₹${ride.Fare}
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">🆔 Ride ID:</span> ${ride.RideID}
+                </div>
+              </div>
+              ${actions}
+            </div>
+          `;
+          resultsDiv.appendChild(rideCard);
+        });
+      } catch (error) {
+        resultsDiv.innerHTML = `<div class="empty-state"><div class="empty-state-icon">❌</div><p>Error: ${error.message}</p></div>`;
+      }
+    });
+    
+    function toggleRatingForm(rideId) {
+      const form = document.getElementById(`rate-form-${rideId}`);
+      form.classList.toggle('active');
+    }
+    
+    async function submitRating(event, rideId, driverId) {
+      event.preventDefault();
+      hideGlobalToast();
+      const form = event.target;
+      const score = form.elements['score'].value;
+      const review = form.elements['review'].value;
+      const data = {
+        rideId: rideId, ratedBy: 'Passenger', ratedTo: driverId,
+        score: score, review: review
+      };
+      
+      try {
+        const response = await fetch('/api/ratings', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error);
+        showGlobalToast(`✅ ${result.Message}`, 'success');
+        document.getElementById('history-form').dispatchEvent(new Event('submit'));
+      } catch (error) {
+        showGlobalToast(`❌ Rating Failed: ${error.message}`, 'error');
+      }
+    }
+    
+    // REGISTER PASSENGER
+    document.getElementById('register-passenger-form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const data = {
+        name: document.getElementById('reg-p-name').value,
+        phone: document.getElementById('reg-p-phone').value,
+        email: document.getElementById('reg-p-email').value,
+        studentId: document.getElementById('reg-p-studentId').value,
+        collegeId: document.getElementById('reg-p-collegeId').value,
+      };
+      
+      try {
+        const response = await fetch('/api/passengers', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error);
+        
+        showLocalToast('passenger-register-results', `✅ Success! Your new Passenger ID is: ${result.newPassengerId}`, 'success');
+        document.getElementById('register-passenger-form').reset();
+        
+      } catch (error) {
+        showLocalToast('passenger-register-results', `❌ Error: ${error.message}`, 'error');
+      }
+    });
+
+    // REGISTER DRIVER
+    document.getElementById('register-driver-form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const data = {
+        name: document.getElementById('reg-d-name').value,
+        phone: document.getElementById('reg-d-phone').value,
+        email: document.getElementById('reg-d-email').value,
+        licenseNumber: document.getElementById('reg-d-license').value,
+        collegeId: document.getElementById('reg-d-collegeId').value,
+        driverType: document.getElementById('reg-d-type').value,
+        vehicleId: document.getElementById('reg-d-vehicleId').value,
+      };
+      
+      try {
+        const response = await fetch('/api/drivers', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error);
+        
+        showLocalToast('driver-register-results', `✅ Success! Your new Driver ID is: ${result.newDriverId}`, 'success');
+        document.getElementById('register-driver-form').reset();
+        
+      } catch (error) {
+        showLocalToast('driver-register-results', `❌ Error: ${error.message}`, 'error');
+      }
+    });
+
+  </script>
+
+</body>
+</html>
